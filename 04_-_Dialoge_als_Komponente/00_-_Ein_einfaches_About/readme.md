@@ -5,15 +5,20 @@
 To do this, you write a descendant of **TDialog**. 
 As an example, an About dialog is built here.
 
+Here, the About dialog is loaded and then released again upon closing. 
 
-# 04 - Dialoge als Komponente
-## 00 - Ein einfaches About
+```pascal
+procedure TMyApp.HandleEvent(var Event: TEvent);
+var
+  AboutDialog: PMyAbout;
+begin
+  inherited HandleEvent(Event);
 
-![image.png](image.png)
-
-Wen man immer wieder die gleichen Dialog braucht, packt man diesen am besten als Komponente in eine Unit.
-Dazu schreibt man einen Nachkommen von **TDialog**.
-Als Beispiel wird hier ein About-Dialog gebaut.
+  if Event.What = evCommand then begin
+    case Event.Command of
+      cmAbout: begin
+        AboutDialog := New(PMyAbout, Init);         // Create a new dialog.
+        if ValidView(AboutDialog) <> nil then begin // Check if there is enough memory.…
 
 ---
 Hier wird der About-Dialog geladen und anschliessend bei Close wieder frei gegeben.
