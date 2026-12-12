@@ -1,3 +1,11 @@
+# 04 - Dialogs as Components 
+## 00 - A Simple About Dialog 
+
+![image.png](image.png) If you need the same dialogs repeatedly, it's best to put them as components in a unit. 
+To do this, you write a descendant of **TDialog**. 
+As an example, an About dialog is built here.
+
+
 # 04 - Dialoge als Komponente
 ## 00 - Ein einfaches About
 
